@@ -9,10 +9,10 @@ services:
     region: singapore
     buildCommand: npm ci
     startCommand: npm start
-    healthCheckPath: /manifest.webmanifest
+    healthCheckPath: /healthz
     envVars:
       - key: NODE_VERSION
-        value: "22.13.0"
+        value: "22"
       - key: APP_PASSWORD
         generateValue: true
       - key: INBOUND_TOKEN

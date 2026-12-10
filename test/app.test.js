@@ -138,3 +138,17 @@ test('reminders go once, only for slots starting within 2 hours', async () => {
     server.close();
   }
 });
+
+test('health check stays open when the staff app has a password', async () => {
+  process.env.APP_PASSWORD = 'pw';
+  const { server, base } = await startApp();
+  try {
+    assert.equal((await fetch(`${base}/healthz`)).status, 200);
+    assert.equal((await fetch(`${base}/api/meta`)).status, 401);
+    const auth = { Authorization: 'Basic ' + Buffer.from('staff:pw').toString('base64') };
+    assert.equal((await fetch(`${base}/api/meta`, { headers: auth })).status, 200);
+  } finally {
+    delete process.env.APP_PASSWORD;
+    server.close();
+  }
+});

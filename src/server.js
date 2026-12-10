@@ -11,6 +11,9 @@ export function createApp(db) {
   const svc = createService(db);
   const app = express();
 
+  // Health check for Render. Must stay above the password check, or deploys fail with 401.
+  app.get('/healthz', (req, res) => res.json({ ok: true }));
+
   // Razorpay webhooks need the raw body to check the signature.
   app.post('/webhooks/razorpay', express.raw({ type: '*/*' }), (req, res) => {
     if (!verifyRazorpaySignature(req.body, req.get('x-razorpay-signature'))) return res.status(401).send('bad signature');
