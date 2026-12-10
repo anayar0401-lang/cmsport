@@ -1,0 +1,20 @@
+{
+  "name": "cmsport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CMSport prototype: one calendar for sports venues, with walk-ins, platform sync checklist, UPI payment links and WhatsApp reminders",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --no-warnings=ExperimentalWarning src/server.js",
+    "dev": "node --env-file-if-exists=.env --no-warnings=ExperimentalWarning --watch src/server.js",
+    "test": "node --no-warnings=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f5132" />
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>CMSport</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <strong id="venue-name">CMSport</strong>
+        <span id="venue-area" class="muted small"></span>
+      </div>
+      <div class="date-nav">
+        <button class="icon" id="prev-day" aria-label="Previous day">&lsaquo;</button>
+        <input type="date" id="date" aria-label="Date" />
+        <button class="icon" id="next-day" aria-label="Next day">&rsaquo;</button>
+        <button class="chip" id="today">Today</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button data-tab="calendar" class="active">Calendar</button>
+      <button data-tab="sync">Sync <span class="count" id="sync-count" hidden></span></button>
+      <button data-tab="dues">Dues <span class="count" id="dues-count" hidden></span></button>
+      <button data-tab="messages">WhatsApp</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <main>
+      <section id="tab-calendar" class="tab">
+        <div class="summary" id="summary"></div>
+        <div class="legend" id="legend"></div>
+        <div class="grid-wrap"><table class="grid" id="grid"></table></div>
+      </section>
+
+      <section id="tab-sync" class="tab" hidden>
+        <h2>Block these slots on your other apps</h2>
+        <p class="muted">When a slot is sold anywhere, block it on every other platform. Tap the app, block the slot, then tick it off here.</p>
+        <ul class="list" id="sync-list"></ul>
+        <h2>Add a booking from Playo, Hudle or District</h2>
+        <p class="muted">Paste a booking confirmation. Forwarded confirmation emails land here automatically once email forwarding is set up.</p>
+        <textarea id="import-text" rows="9" spellcheck="false"></textarea>
+        <button class="btn primary" id="import-btn">Add to calendar</button>
+      </section>
+
+      <section id="tab-dues" class="tab" hidden>
+        <div class="summary" id="dues-total"></div>
+        <ul class="list" id="dues-list"></ul>
+      </section>
+
+      <section id="tab-messages" class="tab" hidden>
+        <div class="row">
+          <button class="btn" id="send-summary">Send today's summary to owner</button>
+          <button class="btn" id="run-reminders">Send due reminders now</button>
+        </div>
+        <p class="muted small" id="wa-mode"></p>
+        <ul class="list" id="message-list"></ul>
+      </section>
+
+      <section id="tab-settings" class="tab" hidden>
+        <form id="settings-form" class="form">
+          <h2>Venue</h2>
+          <label>Name <input name="name" required /></label>
+          <label>Area <input name="area" /></label>
+          <label>UPI ID for payments <input name="upi_id" placeholder="yourvenue@okaxis" /></label>
+          <label>Owner WhatsApp number <input name="owner_phone" inputmode="tel" placeholder="98XXXXXXXX" /></label>
+          <div class="row">
+            <label>Opens <input name="open_hour" type="number" min="0" max="23" /></label>
+            <label>Closes <input name="close_hour" type="number" min="1" max="24" /></label>
+          </div>
+          <h2>Platforms you are listed on</h2>
+          <div id="platform-checks" class="checks"></div>
+          <button class="btn primary">Save</button>
+        </form>
+        <h2>Courts</h2>
+        <ul class="list" id="court-list"></ul>
+        <form id="court-form" class="form inline">
+          <input name="name" placeholder="Court name" required />
+          <input name="sport" placeholder="Sport" required />
+          <input name="price_per_hour" type="number" placeholder="Rs/hour" required />
+          <input name="peak_price_per_hour" type="number" placeholder="Peak Rs/hour" />
+          <button class="btn">Add court</button>
+        </form>
+        <h2>Connections</h2>
+        <ul class="list" id="integrations"></ul>
+      </section>
+    </main>
+
+    <dialog id="new-booking">
+      <form method="dialog" id="booking-form" class="form">
+        <h2>New booking</h2>
+        <p class="muted" id="nb-slot"></p>
+        <div class="seg" id="nb-source"></div>
+        <label>Name <input name="name" autocomplete="off" /></label>
+        <label>Phone (for WhatsApp) <input name="phone" inputmode="tel" autocomplete="off" placeholder="98XXXXXXXX" /></label>
+        <div class="row">
+          <label>Hours
+            <select name="duration">
+              <option value="1">1</option>
+              <option value="1.5">1.5</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </label>
+          <label>Amount (Rs) <input name="amount" type="number" placeholder="auto" /></label>
+        </div>
+        <label>Paid now
+          <select name="paid">
+            <option value="none">Not yet</option>
+            <option value="cash">Full, cash</option>
+            <option value="upi">Full, UPI</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="sendConfirmation" checked /> Send WhatsApp confirmation</label>
+        <p class="error" id="nb-error"></p>
+        <div class="row end">
+          <button class="btn" value="cancel" formnovalidate>Close</button>
+          <button class="btn primary" id="nb-save" value="save">Book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="booking-detail">
+      <div class="form">
+        <div id="bd-body"></div>
+        <p class="error" id="bd-error"></p>
+        <div class="actions" id="bd-actions"></div>
+        <div class="row end"><button class="btn" id="bd-close">Close</button></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

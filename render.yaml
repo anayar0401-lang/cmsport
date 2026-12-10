@@ -1,0 +1,25 @@
+# Render Blueprint: New > Blueprint > pick this repo.
+# The free plan works for demos, but its disk is wiped on every deploy or restart.
+# For a real pilot, switch to plan: starter and uncomment the disk block so bookings persist.
+services:
+  - type: web
+    name: cmsport
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /manifest.webmanifest
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.0"
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: INBOUND_TOKEN
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/cmsport.db
+    # disk:
+    #   name: data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1
